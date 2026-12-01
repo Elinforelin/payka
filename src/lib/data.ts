@@ -563,7 +563,7 @@ const allProducts: Product[] = [
         "name": "product.names.dana_pendant",
         "description": "product.descriptions.dana_pendant",
         "price": 2500,
-        "inStock": true,
+        "inStock": false,
         "category": Category.Pendants,
         "collection": Collection.HerName,
         "isReleased": true,
