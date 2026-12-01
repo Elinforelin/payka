@@ -66,7 +66,7 @@ function GuaranteePage() {
         <section className="rounded-[32px] bg-white p-6 md:p-8 shadow-sm border border-[#f0ebe7]">
           <h2 className="text-xl font-bold text-[#1a1a1a] mb-4">{t("guarantee.terms_title")}</h2>
           <ul className="space-y-3 text-[#6b5f59] leading-relaxed list-disc pl-5 marker:text-[#b3917d]">
-            {(["period", "cost", "shipping", "scope", "exclusions", "paid"] as const).map((key) => (
+            {(["period", "cost", "shipping", "scope", "exclusions", "paid", "chain"] as const).map((key) => (
               <li key={key}>{t(`guarantee.terms_${key}`)}</li>
             ))}
           </ul>

@@ -412,7 +412,8 @@ function ProductPage() {
                     </button>
                   ))
                 ) : product.category === Category.Pendants ? (
-                  NECKLACE_LENGTHS.map((length) => (
+                  <>
+                  {NECKLACE_LENGTHS.map((length) => (
                     <button
                       key={length.cm}
                       onClick={() => setSelectedPendantLength(length.cm)}
@@ -427,7 +428,18 @@ function ProductPage() {
                         {t(`product.${length.nameKey}`)}
                       </span>
                     </button>
-                  ))
+                  ))}
+                  <button
+                    onClick={() => setSelectedPendantLength(t('product.no_chain'))}
+                    className={`flex flex-shrink-0 items-center justify-center rounded-2xl border-2 px-4 py-2 transition-all ${
+                      selectedPendantLength === t('product.no_chain')
+                        ? "border-[#b3917d] bg-[#b3917d] text-white"
+                        : "border-[#e5e7eb] bg-white text-[#1a1a1a]"
+                    }`}
+                  >
+                    <span className="text-xs font-bold">{t('product.no_chain')}</span>
+                  </button>
+                  </>
                 ) : (
                   ["S", "M", "L", "XL"].map((size) => (
                     <button
@@ -447,6 +459,11 @@ function ProductPage() {
               {product.category === Category.Rings && (
                 <p className="mt-2 text-sm text-[#6b5f59]">
                   {t('product.size_in_mm')}
+                </p>
+              )}
+              {product.category === Category.Pendants && (
+                <p className="mt-3 text-sm text-[#6b5f59]">
+                  {t('product.chain_gift_note')}
                 </p>
               )}
               <button

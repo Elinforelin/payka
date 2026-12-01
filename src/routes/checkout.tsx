@@ -74,6 +74,7 @@ function CheckoutPage() {
   const [selectedMethod, setSelectedMethod] = useState<string>('nova_poshta');
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
 
@@ -380,10 +381,11 @@ function CheckoutPage() {
   };
 
   const handlePlaceOrder = async () => {
-    if (!validateOrder()) {
+    if (isSubmittingRef.current || !validateOrder()) {
       return;
     }
 
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -426,6 +428,7 @@ function CheckoutPage() {
     } catch (error) {
       setSubmitError(getSubmitErrorMessage(error));
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -506,18 +509,19 @@ function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-[#fdfaf7] px-6 py-8 md:px-12 pb-24 w-full">
-      <header className="flex items-center justify-between mb-8 w-full">
+      <header className="flex items-center gap-3 md:gap-4 mb-8 w-full">
         <button
+          disabled={isSubmitting}
           onClick={() => step === 'summary' ? setStep('shipping') : navigate({ to: '/cart' })}
-          className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-2xl bg-white shadow-sm hover:bg-gray-50 transition-colors"
+          className="flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={t("common.back")}
         >
           <ChevronLeft className="h-5 w-5 md:h-6 md:w-6 text-[#1a1a1a]" />
         </button>
-        <h1 className="text-lg md:text-xl font-bold text-[#1a1a1a]">
+        <h1 className="flex-1 min-w-0 text-lg md:text-xl font-bold text-[#1a1a1a]">
           {step === 'shipping' ? t('checkout.shipping_info') : t('checkout.confirm_order')}
         </h1>
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
           <LanguageToggle />
           <ThemeToggle />
         </div>
@@ -906,6 +910,7 @@ function CheckoutPage() {
             <button
               onClick={step === 'shipping' ? handleNext : handlePlaceOrder}
               disabled={isSubmitting}
+              aria-busy={isSubmitting}
               className="w-full mt-8 rounded-[24px] bg-[#1a1a1a] py-4 md:py-5 text-base md:text-lg font-bold text-white shadow-xl transition-all hover:bg-black active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {step === 'shipping' ? (

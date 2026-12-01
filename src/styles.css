@@ -77,6 +77,12 @@ html.dark .border-\[\#e5e7eb\],
 html.dark .border-\[\#d1ccc8\],
 html.dark .border-gray-100 { border-color: #3a322d; }
 
+/* Form fields share the card colour in dark mode; lift them and add a subtle outline. */
+html.dark input.bg-\[\#fdfaf7\],
+html.dark textarea.bg-\[\#fdfaf7\] { background-color: #2a2420; }
+html.dark input.bg-\[\#fdfaf7\].border-transparent:not(:focus),
+html.dark textarea.bg-\[\#fdfaf7\].border-transparent:not(:focus) { border-color: #3a322d; }
+
 /* Solid dark surfaces would vanish on the dark page; lift them slightly. */
 html.dark .bg-\[\#1a1a1a\] { background-color: #2f2824; }
 
