@@ -147,8 +147,6 @@ const allProducts: Product[] = [
         "name": "product.names.bubochki_ring",
         "description": "product.descriptions.bubochki_ring",
         "price": 1700,
-        "charityPercent": 100,
-        "discountPercent": 25,
         "inStock": true,
         "category": Category.Rings,
         "imageUrl": "/assets/bubochki/5282821220627849158.jpg",
