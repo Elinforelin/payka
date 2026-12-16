@@ -607,7 +607,7 @@ const allProducts: Product[] = [
         "name": "product.names.kvitoslava_pendant",
         "description": "product.descriptions.kvitoslava_pendant",
         "price": 2500,
-        "inStock": true,
+        "inStock": false,
         "category": Category.Pendants,
         "collection": Collection.HerName,
         "isReleased": true,
